@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ec4899" />
+  <title>$0 程式渲染 MV ＆ 短影音工作室</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/icon.jpg" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-stack">
+      <div class="hud-top">
+        <div class="brand">
+          <img src="./assets/icon.jpg" alt="程式 MV 工作室" class="brand-icon" />
+          <div>
+            <h1>$0 程式渲染 MV ＆ 短影音工作室</h1>
+            <p class="subtitle">免燒 AI 額度 • 8 大電影級視覺模板 • 瀏覽器直接匯出影片</p>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-export-cover" class="hud-btn" type="button">📸 存封面 PNG</button>
+          <button id="btn-record" class="hud-btn record-btn" type="button">🔴 錄製匯出影片</button>
+        </div>
+      </div>
+
+      <!-- Quick Demo Presets & Aspect Ratio Bar -->
+      <div class="toolbar-row">
+        <div class="preset-bar" id="preset-bar"></div>
+        <div class="aspect-bar" id="aspect-bar">
+          <button class="aspect-btn active" data-aspect="16:9" type="button">16:9 YouTube</button>
+          <button class="aspect-btn" data-aspect="9:16" type="button">9:16 Reels</button>
+          <button class="aspect-btn" data-aspect="1:1" type="button">1:1 方圖</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="studio-grid">
+      <!-- Left: Cinema Preview Monitor + Transport Bar -->
+      <section class="monitor-panel">
+        <div class="monitor-head">
+          <span id="rec-badge" class="status-pill">🎬 即時 60fps 程式算圖就緒</span>
+          <span id="audio-source-label" class="source-pill">🎵 內建示範音軌（可隨時上傳 MP3）</span>
+        </div>
+
+        <div class="canvas-stage" id="canvas-stage">
+          <canvas id="mv-canvas" width="960" height="540" aria-label="程式渲染 MV 預覽畫面"></canvas>
+        </div>
+
+        <!-- Playback & Timeline Controls -->
+        <div class="transport-bar">
+          <button id="btn-play" class="play-btn" type="button">▶ 播放預覽</button>
+          <button id="btn-restart" class="icon-btn" type="button" title="從頭播放">⏮</button>
+          <input id="seek-slider" type="range" min="0" max="24" step="0.1" value="0" aria-label="播放時間軸" />
+          <span id="time-display" class="time-display">00:00 / 00:24</span>
+        </div>
+
+        <!-- Media Upload Strip -->
+        <div class="upload-strip">
+          <label class="upload-chip">
+            <span>🎵 上傳你的 MP3 / WAV</span>
+            <input id="audio-file-input" type="file" accept="audio/*" hidden />
+          </label>
+          <label class="upload-chip">
+            <span>🖼️ 上傳唱片封面圖（選填）</span>
+            <input id="cover-file-input" type="file" accept="image/*" hidden />
+          </label>
+          <button id="btn-clear-cover" class="clear-chip" type="button" hidden>清除封面</button>
+        </div>
+
+        <!-- Color Palette Strip -->
+        <div class="palette-row">
+          <span class="row-label">🎨 電影調色盤：</span>
+          <div id="palette-list" class="palette-list"></div>
+        </div>
+      </section>
+
+      <!-- Right: 8 Visual Templates + Lyrics/Script Studio -->
+      <aside class="inspector-panel">
+        <div class="section-block">
+          <h2>🎞️ 選擇視覺渲染模板（8 種風格）</h2>
+          <div id="template-grid" class="template-grid"></div>
+        </div>
+
+        <div class="section-block">
+          <h2>✍️ 歌名與動態歌詞 / 短影音腳本</h2>
+          <div class="input-row">
+            <input id="input-title" type="text" placeholder="輸入歌名或影片標題" value="旅人停泊的港" />
+            <input id="input-artist" type="text" placeholder="創作者／副標題" value="倔強的體育老師 • 原創示範" />
+          </div>
+          <textarea id="input-lyrics" rows="7" placeholder="貼上歌詞（支援 [00:04] LRC 時間碼，或直接每行一句自動均分節奏！）"></textarea>
+          <p class="helper-note">💡 支援 <code>[分:秒]</code> LRC 時間軸，也支援直接貼純文字歌詞（每行自動配合音樂切換），按下「🔴 錄製匯出影片」就會免費輸出含聲音的 <code>.webm</code> 影片檔！</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

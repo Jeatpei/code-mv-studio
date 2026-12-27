@@ -1,0 +1,17 @@
+{
+  "name": "$0 程式渲染 MV ＆ 短影音工作室",
+  "short_name": "程式 MV 工作室",
+  "description": "免燒 AI 額度！純瀏覽器程式碼即時渲染 8 大電影級聲波視覺模板，支援 MP3 匯入、LRC 動態歌詞、16:9 / 9:16 比例與一鍵匯出高清影片。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0a18",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "./assets/icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
